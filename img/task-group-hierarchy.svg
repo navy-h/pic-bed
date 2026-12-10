@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+<defs>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#5b6b84"/></marker>
+<marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#059669"/></marker>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#b91c1c"/></marker>
+</defs>
+<rect x="0" y="0" width="900" height="320" fill="#fbfdff"/>
+<text x="450" y="26" text-anchor="middle" font-size="16" fill="#17203a" font-weight="700">task_group 是层级调度的：先选中容器，再选中进程</text>
+<rect x="30" y="54" width="470" height="250" rx="12" fill="#eef4ff" stroke="#9db8e8" stroke-width="1.5"/>
+<text x="265" y="78" text-anchor="middle" font-size="14" fill="#1d4ed8" font-weight="700">struct rq（逻辑核 0）</text>
+<rect x="55" y="96" width="190" height="54" rx="9" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="150.0" y="119.05" text-anchor="middle" font-size="13" fill="#17203a" font-weight="700">root_task_group 的 cfs_rq</text>
+<text x="150.0" y="136.05" text-anchor="middle" font-size="13" fill="#17203a" font-weight="700">（红黑树）</text>
+<rect x="285" y="96" width="180" height="48" rx="9" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="375.0" y="124.55" text-anchor="middle" font-size="13" fill="#17203a">sched_entity(进程 A)</text>
+<rect x="285" y="168" width="180" height="48" rx="9" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<text x="375.0" y="196.55" text-anchor="middle" font-size="13" fill="#17203a" font-weight="700">sched_entity(容器 A)</text>
+<rect x="55" y="168" width="190" height="48" rx="9" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="150.0" y="196.55" text-anchor="middle" font-size="13" fill="#17203a">sched_entity(进程 B)</text>
+<line x1="245" y1="120" x2="283" y2="120" stroke="#5b6b84" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="245" y1="192" x2="283" y2="192" stroke="#5b6b84" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="265" y="246" text-anchor="middle" font-size="12" fill="#5c6b84">同一队列里既有普通进程，也有容器(task_group)的调度实体</text>
+<rect x="540" y="54" width="330" height="250" rx="12" fill="#f7f2ff" stroke="#b9a6e0" stroke-width="1.5"/>
+<text x="705" y="78" text-anchor="middle" font-size="14" fill="#7c3aed" font-weight="700">容器 A 的 task_group</text>
+<rect x="565" y="96" width="280" height="54" rx="9" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.5"/>
+<text x="705.0" y="119.05" text-anchor="middle" font-size="13" fill="#17203a" font-weight="700">子 task_group 的 cfs_rq</text>
+<text x="705.0" y="136.05" text-anchor="middle" font-size="13" fill="#17203a" font-weight="700">（容器自己的红黑树）</text>
+<rect x="565" y="168" width="130" height="48" rx="9" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="630.0" y="188.05" text-anchor="middle" font-size="13" fill="#17203a">sched_entity</text>
+<text x="630.0" y="205.05" text-anchor="middle" font-size="13" fill="#17203a">(进程 1)</text>
+<rect x="715" y="168" width="130" height="48" rx="9" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="780.0" y="188.05" text-anchor="middle" font-size="13" fill="#17203a">sched_entity</text>
+<text x="780.0" y="205.05" text-anchor="middle" font-size="13" fill="#17203a">(进程 2)</text>
+<line x1="465" y1="192" x2="563" y2="150" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="505" y="214" text-anchor="start" font-size="12" fill="#7c3aed">进入容器</text>
+<line x1="630" y1="150" x2="630" y2="166" stroke="#5b6b84" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="780" y1="150" x2="780" y2="166" stroke="#5b6b84" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="705" y="246" text-anchor="middle" font-size="12" fill="#5c6b84">容器内部的进程再按 CFS 规则竞争</text>
+<text x="705" y="266" text-anchor="middle" font-size="12" fill="#5c6b84">每个 task_group 都有自己的 N 个 cfs_rq</text>
+</svg>
